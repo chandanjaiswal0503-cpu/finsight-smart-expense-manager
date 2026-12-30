@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSight — Smart Expense Tracker & Anomaly Detection</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <h1>FinSight</h1>
+      <p class="subtitle">AI Expense Tracker &amp; Anomaly Detection</p>
+      <div class="tab-row">
+        <button id="tab-login" class="tab active" type="button">Login</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+      <form id="auth-form">
+        <div id="name-group" class="field hidden">
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" placeholder="Chandan Jaiswal" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" required value="demo@finsight.local" />
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" required value="Demo@1234" />
+        </div>
+        <button id="auth-submit" class="btn primary full" type="submit">Sign In</button>
+        <p id="auth-error" class="error"></p>
+      </form>
+      <p class="demo-hint">Demo account: <code>demo@finsight.local</code> / <code>Demo@1234</code></p>
+    </div>
+  </div>
+
+  <div id="app-view" class="app hidden">
+    <header class="topbar">
+      <div>
+        <h2>FinSight</h2>
+        <span id="user-greeting" class="muted"></span>
+      </div>
+      <button id="logout-btn" class="btn ghost" type="button">Logout</button>
+    </header>
+
+    <main class="container">
+      <section class="kpi-grid">
+        <div class="card kpi"><span class="label">Total Income</span><strong id="kpi-income">₹0</strong></div>
+        <div class="card kpi"><span class="label">Total Expenses</span><strong id="kpi-expense">₹0</strong></div>
+        <div class="card kpi"><span class="label">Net Balance</span><strong id="kpi-balance">₹0</strong></div>
+        <div class="card kpi"><span class="label">Savings Rate</span><strong id="kpi-savings">0%</strong></div>
+      </section>
+
+      <section id="anomaly-panel" class="card anomaly-card hidden">
+        <h3>⚠ Unusual Spending Alerts</h3>
+        <ul id="anomaly-list"></ul>
+      </section>
+
+      <section class="two-col">
+        <div class="card">
+          <h3>Add Transaction</h3>
+          <form id="tx-form">
+            <div class="field">
+              <label for="tx-desc">Description</label>
+              <input id="tx-desc" type="text" placeholder="e.g. Swiggy dinner order" required />
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="tx-amount">Amount (₹)</label>
+                <input id="tx-amount" type="number" step="0.01" min="1" required />
+              </div>
+              <div class="field">
+                <label for="tx-type">Type</label>
+                <select id="tx-type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="tx-category">Category <span class="muted">(blank = auto ML)</span></label>
+                <input id="tx-category" type="text" placeholder="Auto-detect" />
+              </div>
+              <div class="field">
+                <label for="tx-date">Date</label>
+                <input id="tx-date" type="date" required />
+              </div>
+            </div>
+            <button class="btn primary full" type="submit">Add Transaction</button>
+            <p id="ml-hint" class="hint"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Spending by Category</h3>
+          <div id="category-chart" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="table-header">
+          <h3>Transactions</h3>
+          <input id="search-input" type="search" placeholder="Search description..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th class="right">Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tx-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
